@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Review Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fake Review <span class="highlight">Detector</span></h1>
+            <p>Analyze text and behavior to spot inauthentic product reviews.</p>
+        </header>
+
+        <main>
+            <div class="input-section glass-panel">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="review_text">Review Text <span class="required">*</span></label>
+                        <textarea id="review_text" rows="5" placeholder="Paste the product review here..." required></textarea>
+                    </div>
+
+                    <div class="metadata-toggle" id="toggleMetadata">
+                        + Add Reviewer Metadata (Optional)
+                    </div>
+
+                    <div class="metadata-section" id="metadataSection" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="review_count">User's Total Reviews</label>
+                                <input type="number" id="review_count" placeholder="e.g. 150">
+                            </div>
+                            <div class="form-group">
+                                <label for="rating_deviation">Avg Rating Deviation</label>
+                                <input type="number" step="0.1" id="rating_deviation" placeholder="e.g. 2.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="verified_purchase">Verified Purchase?</label>
+                                <select id="verified_purchase">
+                                    <option value="">Unknown</option>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn">Analyze Review</button>
+                </form>
+            </div>
+
+            <div class="result-section glass-panel" id="resultSection" style="display: none;">
+                <h2>Analysis Result</h2>
+                
+                <div class="score-card" id="scoreCard">
+                    <h3 id="predictionLabel">Genuine Review</h3>
+                    <div class="confidence">
+                        <span id="confidenceScore">95%</span> Confidence
+                    </div>
+                </div>
+
+                <div class="details">
+                    <div class="detail-item">
+                        <span class="detail-label">Sentiment Score:</span>
+                        <span id="sentimentValue" class="detail-value">0.8</span>
+                    </div>
+                    
+                    <div class="explanation" id="explanationBox" style="display: none;">
+                        <h4>Suspicious Patterns Detected:</h4>
+                        <p id="explanationText"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-section glass-panel">
+                <h2>Model Insights</h2>
+                <p class="subtitle">Trained on 5,000 synthetic reviews</p>
+                <div class="viz-grid">
+                    <div class="viz-card">
+                        <h4>Confusion Matrix</h4>
+                        <img src="assets/confusion_matrix.png" alt="Confusion Matrix" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\'><rect width=\'100\' height=\'100\' fill=\'%23333\'/><text x=\'50\' y=\'50\' fill=\'white\' text-anchor=\'middle\' alignment-baseline=\'middle\'>Train model first</text></svg>'">
+                    </div>
+                    <div class="viz-card">
+                        <h4>Feature Importance</h4>
+                        <img src="assets/feature_importance.png" alt="Feature Importance" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\'><rect width=\'100\' height=\'100\' fill=\'%23333\'/><text x=\'50\' y=\'50\' fill=\'white\' text-anchor=\'middle\' alignment-baseline=\'middle\'>Train model first</text></svg>'">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
